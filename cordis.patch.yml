@@ -1,0 +1,6 @@
+# dsh-git-status-plugin bundle patch. One row mounts both halves: the host
+# side (lib/index.js: the /api/dsh-git-status/status route that runs git) and
+# the browser side (lib/client.js, picked up through package.json `dsh.client`).
+- insert:
+    - id: git-status
+      name: dsh-git-status-plugin

@@ -35,17 +35,20 @@ Both halves are plain JavaScript, so there is no build step.
 
 ## Install
 
-Requires DSH `>= 0.3.0-rc.4` and `git` on the machine running DSH.
+Requires DSH `>= 0.3.0-rc.4`, plus `git` and `pnpm` on the machine running DSH.
 
 1. Stop the running `dsh web` (Ctrl+C in its terminal).
-2. Link the plugin into your `web` profile:
+2. Install the plugin from GitHub into your `web` profile:
 
    ```sh
-   npx @deepseek-ai/dsh plugin --profile web add dsh-git-status-plugin  # TODO: update the proper link
+   npx @deepseek-ai/dsh plugin --profile web add github:ofhellsfire/dsh-git-status-plugin
    ```
 
-   This adds `"dsh-git-status-plugin": "link:…"` to `~/.dsh/profiles/web/package.json`
-   and appends `dsh-git-status-plugin` to its `dsh.profile.bundles` list.
+   This adds the dependency to `~/.dsh/profiles/web/package.json` and appends
+   `dsh-git-status-plugin` to its `dsh.profile.bundles` list. The plugin has no
+   build or install scripts, so pnpm needs no `allowBuilds` entry for it.
+
+   To pin a release or commit, append it: `github:ofhellsfire/dsh-git-status-plugin#<tag-or-sha>`.
 
 3. Optionally verify without booting. The output should contain a `# == dsh-git-status-plugin` layer:
 
@@ -55,7 +58,15 @@ Requires DSH `>= 0.3.0-rc.4` and `git` on the machine running DSH.
 
 4. Start DSH again the way you normally do (`npm exec @deepseek-ai/dsh web`) and reload the browser tab.
 
-Because it is a link, editing files in this folder and restarting DSH is enough to pick up changes.
+### Update
+
+An unpinned install stays on the commit it was installed from until you update it:
+
+```sh
+npx @deepseek-ai/dsh plugin --profile web update dsh-git-status-plugin
+```
+
+Then restart DSH. If you pinned a tag or commit, run the `add` command again with the new one.
 
 ### Uninstall / disable
 
@@ -77,3 +88,13 @@ npm install   # dev-only: react, react-dom, jsdom for the client tests
 npm test
 ```
 
+To try local changes, link your checkout into the profile instead of the GitHub version
+(run from the checkout, then restart DSH after each edit):
+
+```sh
+npx @deepseek-ai/dsh plugin --profile web add "link:$PWD"
+```
+
+## License
+
+[MIT](LICENSE)
